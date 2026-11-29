@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="GreenCharge.API/GreenCharge.API.csproj" />
+  <Project Path="GreenCharge.Application/GreenCharge.Application.csproj" />
+  <Project Path="GreenCharge.Core/GreenCharge.Core.csproj" />
+  <Project Path="GreenCharge.Infrastructure/GreenCharge.Infrastructure.csproj" />
+  <Project Path="GreenCharge.Tests/GreenCharge.Tests.csproj" />
+</Solution>
