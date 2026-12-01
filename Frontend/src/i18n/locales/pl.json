@@ -1,0 +1,95 @@
+{
+  "locale": "pl-PL",
+  "tagline": "Ładuj auto, gdy brytyjska sieć jest najczystsza",
+  "language": {
+    "button": "EN",
+    "switch": "Switch to English"
+  },
+  "theme": {
+    "toDark": "Włącz tryb ciemny",
+    "toLight": "Włącz tryb jasny"
+  },
+  "hours_one": "{{count}} godzina",
+  "hours_few": "{{count}} godziny",
+  "hours_many": "{{count}} godzin",
+  "hours_other": "{{count}} godziny",
+  "forecast": {
+    "title": "Prognoza energii w Wielkiej Brytanii",
+    "text": "Średni udział każdego źródła w ciągu dnia. Biomasa, energia jądrowa, wodna, wiatrowa i słoneczna liczą się jako czysta energia.",
+    "days": ["Dziś", "Jutro", "Pojutrze"],
+    "loading": "Wczytywanie prognozy…",
+    "cleanestDay": "Najczystszy dzień",
+    "noData": "Brak prognozy na ten dzień.",
+    "cleanEnergy": "czystej energii",
+    "clean": "czysta",
+    "partial": "Prognoza obejmuje na razie {{count}} z {{expected}} półgodzinnych przedziałów."
+  },
+  "fuels": {
+    "biomass": "Biomasa",
+    "coal": "Węgiel",
+    "gas": "Gaz",
+    "hydro": "Energia wodna",
+    "imports": "Import",
+    "nuclear": "Energia jądrowa",
+    "other": "Inne",
+    "solar": "Energia słoneczna",
+    "wind": "Wiatr"
+  },
+  "bestWindow": {
+    "title": "Najlepszy czas na ładowanie",
+    "text": "Najczystsze godziny jutro i pojutrze",
+    "chargingTime": "Czas ładowania",
+    "cleanOnAverage": "średnio {{percent}} czystej energii",
+    "loading": "Szukam najczystszych godzin…",
+    "reserve": "Zarezerwuj ten termin"
+  },
+  "booking": {
+    "title": "Rezerwacja ładowarki",
+    "text": "Rezerwacja trwa od 1 do 6 godzin, najwyżej 6 godzin dziennie na osobę. Tej samej ładowarki nie można zarezerwować dwa razy na ten sam czas.",
+    "loadingChargers": "Wczytywanie ładowarek…",
+    "stepCharger": "Wybierz ładowarkę",
+    "stepDay": "Wybierz dzień",
+    "stepTime": "Wybierz godziny",
+    "free": "wolne",
+    "booked": "zajęte: {{count}}",
+    "taken": "zajęte",
+    "yours": "twoje",
+    "start": "start",
+    "startHint": "Kliknij godzinę, o której chcesz zacząć ładowanie.",
+    "hoursLeft": "W tym dniu masz już {{booked}} h rezerwacji, więc zostało {{left}} z {{max}} h.",
+    "dayLimitReached": "W tym dniu masz już {{booked}} h rezerwacji, czyli limit {{max}} h dziennie. Wybierz inny dzień.",
+    "charging": "Ładowanie",
+    "stretchHint": "Aby ładować dłużej, kliknij późniejszą godzinę oznaczoną liczbą godzin.",
+    "dayLimitStretch": "To wszystko, co możesz dodać: w tym dniu masz już {{booked}} h rezerwacji (limit {{max}} h dziennie).",
+    "longestBooking": "To najdłuższa możliwa rezerwacja ({{max}} godzin).",
+    "reset": "Wyczyść",
+    "pickTime": "Wybierz godziny powyżej.",
+    "reserve": "Zarezerwuj",
+    "reserving": "Rezerwuję…",
+    "overlapWarning": "Ten czas nakłada się na inną rezerwację. Wybierz inny termin.",
+    "reserved": "Gotowe, ładowarka {{charger}} jest zarezerwowana dla Ciebie.",
+    "myReservations": "Moje rezerwacje",
+    "cancel": "Anuluj",
+    "cancelling": "Anulowanie…"
+  },
+  "errors": {
+    "Network": "Nie można połączyć się z serwerem. Sprawdź, czy API działa.",
+    "CarbonIntensity": {
+      "Unavailable": "Dane o energii w Wielkiej Brytanii są chwilowo niedostępne. Spróbuj ponownie później."
+    },
+    "Energy": {
+      "NoCompleteWindow": "Prognoza nie ma jeszcze pełnych danych dla tylu godzin."
+    },
+    "Charger": {
+      "NotFound": "Nie znaleziono tej ładowarki."
+    },
+    "Reservation": {
+      "SlotTaken": "Ta ładowarka jest już zarezerwowana w tym czasie.",
+      "DailyLimit": "Możesz zarezerwować najwyżej 6 godzin dziennie.",
+      "NotFound": "Nie znaleziono tej rezerwacji."
+    },
+    "StartsAt": "Rezerwacja nie może zaczynać się w przeszłości.",
+    "DurationHours": "Rezerwacja musi trwać od 1 do 6 pełnych godzin.",
+    "Hours": "Czas ładowania musi wynosić od 1 do 6 pełnych godzin."
+  }
+}

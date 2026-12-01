@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { RequestStatus } from '../../../components/RequestStatus'
+import { useTranslation } from 'react-i18next'
 import type { ChargingWindow } from '../../../types/energy'
 import { formatPercent, formatTimeRange } from '../../../utils/format'
 import { useBestWindow } from '../hooks/useBestWindow'
@@ -13,24 +14,25 @@ interface Props {
 export function BestWindowPanel({ onReserve }: Props) {
   const [hours, setHours] = useState(3)
   const { data: bestWindow, error, isLoading } = useBestWindow(hours)
+  const { t } = useTranslation()
 
   return (
     <div className="d-flex flex-wrap align-items-center gap-3">
       <div className="me-lg-3">
-        <h3 className="h6 mb-0">Best time to charge</h3>
-        <span className="small text-secondary">Cleanest hours tomorrow and the day after</span>
+        <h3 className="h6 mb-0">{t('bestWindow.title')}</h3>
+        <span className="small text-secondary">{t('bestWindow.text')}</span>
       </div>
 
       <select
         className="form-select"
         style={{ width: 'auto' }}
-        aria-label="Charging time"
+        aria-label={t('bestWindow.chargingTime')}
         value={hours}
         onChange={(event) => setHours(Number(event.target.value))}
       >
         {hourOptions.map((option) => (
           <option key={option} value={option}>
-            {option} {option === 1 ? 'hour' : 'hours'}
+            {t('hours', { count: option })}
           </option>
         ))}
       </select>
@@ -38,11 +40,11 @@ export function BestWindowPanel({ onReserve }: Props) {
       <div className="me-auto">
         {bestWindow && !isLoading ? (
           <>
-            <div className="fw-semibold">{formatTimeRange(bestWindow.startsAt, bestWindow.endsAt)}</div>
-            <div className="small text-success">{formatPercent(bestWindow.cleanEnergyPercentage)} clean energy on average</div>
+            <div className="fw-semibold">{formatTimeRange(bestWindow.startsAt, bestWindow.endsAt, t('locale'))}</div>
+            <div className="small text-success">{t('bestWindow.cleanOnAverage', { percent: formatPercent(bestWindow.cleanEnergyPercentage) })}</div>
           </>
         ) : (
-          <RequestStatus isLoading={isLoading} error={error} loadingText="Looking for the cleanest hours…" />
+          <RequestStatus isLoading={isLoading} error={error} loadingText={t('bestWindow.loading')} />
         )}
       </div>
 
@@ -52,7 +54,7 @@ export function BestWindowPanel({ onReserve }: Props) {
         disabled={!bestWindow || isLoading}
         onClick={() => bestWindow && onReserve(bestWindow, hours)}
       >
-        Reserve this time
+        {t('bestWindow.reserve')}
       </button>
     </div>
   )

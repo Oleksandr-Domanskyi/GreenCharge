@@ -1,15 +1,16 @@
 import { RequestStatus } from '../../../components/RequestStatus'
+import { useTranslation } from 'react-i18next'
 import { useEnergyMix } from '../hooks/useEnergyMix'
 import { DayMix } from './DayMix'
 
-const dayTitles = ['Today', 'Tomorrow', 'Day after tomorrow']
-
 export function EnergyMixDays() {
   const { data: days, error, isLoading } = useEnergyMix()
+  const { t } = useTranslation()
+  const dayTitles = t('forecast.days', { returnObjects: true }) as string[]
   const cleanestPercentage = Math.max(...(days ?? []).map((day) => day.cleanEnergyPercentage ?? 0))
 
   if (!days) {
-    return <RequestStatus isLoading={isLoading} error={error} loadingText="Loading the forecast…" />
+    return <RequestStatus isLoading={isLoading} error={error} loadingText={t('forecast.loading')} />
   }
 
   return (

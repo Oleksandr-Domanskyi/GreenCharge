@@ -1,5 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { RequestStatus } from '../../../components/RequestStatus'
+import { errorText } from '../../../i18n/errorText'
+import { useTranslation } from 'react-i18next'
 import type { ReservationDraft } from '../../../types/reservations'
 import { addDays, addHours, hoursBetween, hoursWithin, overlaps, startOfDay } from '../../../utils/dates'
 import { formatTimeRange } from '../../../utils/format'
@@ -34,11 +36,12 @@ interface Props {
 export function ChargerBooking({ booking, draft, onDraftChange }: Props) {
   const { chargers, charger, days, bookedSlots, myReservations } = booking
   const [chosenDay, setChosenDay] = useState(days[0])
+  const { t } = useTranslation()
 
   if (!charger) {
     return (
       <div className="card card-body">
-        <RequestStatus isLoading={chargers.isLoading} error={chargers.error} loadingText="Loading chargers…" />
+        <RequestStatus isLoading={chargers.isLoading} error={chargers.error} loadingText={t('booking.loadingChargers')} />
       </div>
     )
   }
@@ -70,23 +73,23 @@ export function ChargerBooking({ booking, draft, onDraftChange }: Props) {
     return hours <= longestBooking && !isTaken(start, addHours(start, hours)) ? hours : null
   }
 
-  const bookedText = `You already have ${Number(myHoursOnDay.toFixed(1))} h booked on this day`
+  const bookedHours = Number(myHoursOnDay.toFixed(1))
 
   function startHint() {
     if (hoursLeftOnDay === 0) {
-      return `${bookedText}, which is the limit of ${maxHoursPerDay} h a day. Pick another day.`
+      return t('booking.dayLimitReached', { booked: bookedHours, max: maxHoursPerDay })
     }
-    const left = myHoursOnDay > 0 ? ` ${bookedText}, so ${hoursLeftOnDay} of ${maxHoursPerDay} h are left.` : ''
-    return `Click the hour when you want to start charging.${left}`
+    const left = myHoursOnDay > 0 ? ` ${t('booking.hoursLeft', { booked: bookedHours, left: hoursLeftOnDay, max: maxHoursPerDay })}` : ''
+    return `${t('booking.startHint')}${left}`
   }
 
   function stretchHint() {
     if (draft.durationHours < longestBooking) {
-      return 'To charge longer, click a later hour marked with the number of hours.'
+      return t('booking.stretchHint')
     }
     return longestBooking < maxHours
-      ? `This is all you can add: ${bookedText.charAt(0).toLowerCase()}${bookedText.slice(1)} (limit ${maxHoursPerDay} h a day).`
-      : `That is the longest possible booking (${maxHours} hours).`
+      ? t('booking.dayLimitStretch', { booked: bookedHours, max: maxHoursPerDay })
+      : t('booking.longestBooking', { max: maxHours })
   }
 
   // First click picks the start, a click on a reachable later hour sets the end, any other click starts over.
@@ -127,23 +130,23 @@ export function ChargerBooking({ booking, draft, onDraftChange }: Props) {
         </div>
       )}
       <div className="card-body p-4">
-        <Step number={1} title="Choose a charger">
+        <Step number={1} title={t('booking.stepCharger')}>
           <ChargerCards chargers={chargers.data ?? []} selectedId={charger.id} onSelect={booking.selectCharger} />
         </Step>
 
-        <Step number={2} title="Choose a day">
+        <Step number={2} title={t('booking.stepDay')}>
           <DayPicker days={days} selectedDay={day} reservations={reservations} onSelect={selectDay} />
         </Step>
 
-        <Step number={3} title="Choose the time">
+        <Step number={3} title={t('booking.stepTime')}>
           <div className="time-hint d-flex align-items-center gap-3 mb-3">
             <span>
               {!start && startHint()}
               {start && (
                 <>
-                  Charging{' '}
+                  {t('booking.charging')}{' '}
                   <strong>
-                    {formatTimeRange(draft.startsAt, addHours(start, draft.durationHours).toISOString())}
+                    {formatTimeRange(draft.startsAt, addHours(start, draft.durationHours).toISOString(), t('locale'))}
                   </strong>{' '}
                   ({draft.durationHours} h).{' '}
                   {stretchHint()}
@@ -152,11 +155,11 @@ export function ChargerBooking({ booking, draft, onDraftChange }: Props) {
             </span>
             {start && (
               <button type="button" className="btn btn-sm btn-outline-secondary ms-auto" onClick={resetTime}>
-                Reset
+                {t('booking.reset')}
               </button>
             )}
           </div>
-          {bookedSlots.error && <div className="alert alert-warning py-2">{bookedSlots.error}</div>}
+          {bookedSlots.error && <div className="alert alert-warning py-2">{errorText(t, bookedSlots.error)}</div>}
           <HourGrid
             day={day}
             reservations={reservations}

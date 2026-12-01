@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import type { Reservation } from '../../../types/reservations'
 import { addDays, overlaps } from '../../../utils/dates'
 import { formatDayNumber, formatWeekday } from '../../../utils/format'
@@ -10,6 +11,8 @@ interface Props {
 }
 
 export function DayPicker({ days, selectedDay, reservations, onSelect }: Props) {
+  const { t } = useTranslation()
+
   return (
     <div className="day-grid">
       {days.map((day) => {
@@ -26,9 +29,9 @@ export function DayPicker({ days, selectedDay, reservations, onSelect }: Props) 
             aria-pressed={isSelected}
             onClick={() => onSelect(day)}
           >
-            <span className="d-block small text-secondary">{formatWeekday(day)}</span>
-            <span className="d-block fs-5 fw-semibold">{formatDayNumber(day)}</span>
-            <span className="d-block booked-count">{bookedCount > 0 ? `${bookedCount} booked` : 'free'}</span>
+            <span className="d-block small text-secondary">{formatWeekday(day, t('locale'))}</span>
+            <span className="d-block fs-5 fw-semibold">{formatDayNumber(day, t('locale'))}</span>
+            <span className="d-block booked-count">{bookedCount > 0 ? t('booking.booked', { count: bookedCount }) : t('booking.free')}</span>
           </button>
         )
       })}

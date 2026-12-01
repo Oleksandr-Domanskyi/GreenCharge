@@ -1,0 +1,73 @@
+{
+  "locale": "en-GB",
+  "tagline": "Charge your EV when the UK grid is cleanest",
+  "language": {
+    "button": "PL",
+    "switch": "Przełącz na polski"
+  },
+  "theme": {
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode"
+  },
+  "hours_one": "{{count}} hour",
+  "hours_other": "{{count}} hours",
+  "forecast": {
+    "title": "UK energy forecast",
+    "text": "Average share of each source per day. Biomass, nuclear, hydro, wind and solar count as clean energy.",
+    "days": ["Today", "Tomorrow", "Day after tomorrow"],
+    "loading": "Loading the forecast…",
+    "cleanestDay": "Cleanest day",
+    "noData": "No forecast for this day yet.",
+    "cleanEnergy": "clean energy",
+    "clean": "clean",
+    "partial": "Forecast covers {{count}} of {{expected}} half-hours so far."
+  },
+  "fuels": {
+    "biomass": "Biomass",
+    "coal": "Coal",
+    "gas": "Gas",
+    "hydro": "Hydro",
+    "imports": "Imports",
+    "nuclear": "Nuclear",
+    "other": "Other",
+    "solar": "Solar",
+    "wind": "Wind"
+  },
+  "bestWindow": {
+    "title": "Best time to charge",
+    "text": "Cleanest hours tomorrow and the day after",
+    "chargingTime": "Charging time",
+    "cleanOnAverage": "{{percent}} clean energy on average",
+    "loading": "Looking for the cleanest hours…",
+    "reserve": "Reserve this time"
+  },
+  "booking": {
+    "title": "Book a charger",
+    "text": "Bookings last from 1 to 6 hours, up to 6 hours a day per person. One charger cannot be booked twice at the same time.",
+    "loadingChargers": "Loading chargers…",
+    "stepCharger": "Choose a charger",
+    "stepDay": "Choose a day",
+    "stepTime": "Choose the time",
+    "free": "free",
+    "booked": "{{count}} booked",
+    "taken": "taken",
+    "yours": "yours",
+    "start": "start",
+    "startHint": "Click the hour when you want to start charging.",
+    "hoursLeft": "You already have {{booked}} h booked on this day, so {{left}} of {{max}} h are left.",
+    "dayLimitReached": "You already have {{booked}} h booked on this day, which is the limit of {{max}} h a day. Pick another day.",
+    "charging": "Charging",
+    "stretchHint": "To charge longer, click a later hour marked with the number of hours.",
+    "dayLimitStretch": "This is all you can add: you already have {{booked}} h booked on this day (limit {{max}} h a day).",
+    "longestBooking": "That is the longest possible booking ({{max}} hours).",
+    "reset": "Reset",
+    "pickTime": "Pick the time above.",
+    "reserve": "Reserve",
+    "reserving": "Reserving…",
+    "overlapWarning": "This time overlaps another booking. Pick another time.",
+    "reserved": "Done, {{charger}} is reserved for you.",
+    "myReservations": "My reservations",
+    "cancel": "Cancel",
+    "cancelling": "Cancelling…"
+  }
+}

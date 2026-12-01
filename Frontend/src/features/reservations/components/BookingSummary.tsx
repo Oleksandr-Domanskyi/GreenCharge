@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { createReservation } from '../../../api/reservationsApi'
+import { errorText } from '../../../i18n/errorText'
+import { useTranslation } from 'react-i18next'
 import type { Charger } from '../../../types/chargers'
 import type { ReservationDraft } from '../../../types/reservations'
 import { addHours } from '../../../utils/dates'
@@ -14,6 +16,7 @@ interface Props {
 
 export function BookingSummary({ charger, draft, hasConflict, onReserved }: Props) {
   const [message, setMessage] = useState<{ type: 'success' | 'danger'; text: string } | null>(null)
+  const { t } = useTranslation()
   const [isSaving, setIsSaving] = useState(false)
 
   async function reserve() {
@@ -21,10 +24,10 @@ export function BookingSummary({ charger, draft, hasConflict, onReserved }: Prop
     setIsSaving(true)
     try {
       await createReservation({ chargerId: charger.id, startsAt: draft.startsAt, durationHours: draft.durationHours })
-      setMessage({ type: 'success', text: `Done, ${charger.name} is reserved for you.` })
+      setMessage({ type: 'success', text: t('booking.reserved', { charger: charger.name }) })
       onReserved()
     } catch (requestError) {
-      setMessage({ type: 'danger', text: (requestError as Error).message })
+      setMessage({ type: 'danger', text: errorText(t, requestError as Error) })
     } finally {
       setIsSaving(false)
     }
@@ -40,12 +43,11 @@ export function BookingSummary({ charger, draft, hasConflict, onReserved }: Prop
             <>
               <div className="fw-semibold">{charger.name}</div>
               <div className="text-secondary">
-                {formatTimeRange(draft.startsAt, endsAt)} · {draft.durationHours}{' '}
-                {draft.durationHours === 1 ? 'hour' : 'hours'}
+                {formatTimeRange(draft.startsAt, endsAt, t('locale'))} · {t('hours', { count: draft.durationHours })}
               </div>
             </>
           ) : (
-            <span className="text-secondary">Pick the time above.</span>
+            <span className="text-secondary">{t('booking.pickTime')}</span>
           )}
         </div>
         <button
@@ -54,13 +56,13 @@ export function BookingSummary({ charger, draft, hasConflict, onReserved }: Prop
           disabled={!draft.startsAt || hasConflict || isSaving}
           onClick={reserve}
         >
-          {isSaving ? 'Reserving…' : 'Reserve'}
+          {isSaving ? t('booking.reserving') : t('booking.reserve')}
         </button>
       </div>
 
       {hasConflict && (
         <div className="alert alert-warning py-2 mt-3 mb-0">
-          This time overlaps another booking. Pick another time.
+          {t('booking.overlapWarning')}
         </div>
       )}
       {message && <div className={`alert alert-${message.type} py-2 mt-3 mb-0`}>{message.text}</div>}

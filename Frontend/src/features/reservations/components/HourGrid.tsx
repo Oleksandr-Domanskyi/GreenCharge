@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { Reservation } from '../../../types/reservations'
 import { addHours, overlaps } from '../../../utils/dates'
 
@@ -25,6 +26,7 @@ export function HourGrid({
   onSelect,
 }: Props) {
   const [now] = useState(() => new Date())
+  const { t } = useTranslation()
   const selectedEnd = selectedStart && addHours(selectedStart, durationHours)
 
   return (
@@ -46,10 +48,10 @@ export function HourGrid({
         if (booking) {
           const isMine = myReservationIds.has(booking.id)
           state = isMine ? 'is-mine' : 'is-taken'
-          label = isMine ? 'yours' : 'taken'
+          label = isMine ? t('booking.yours') : t('booking.taken')
         } else if (isSelected) {
           state = 'is-selected'
-          label = isStart ? 'start' : ''
+          label = isStart ? t('booking.start') : ''
         } else if (stretchHours !== null) {
           state = 'is-reachable'
           label = `${stretchHours} h`
