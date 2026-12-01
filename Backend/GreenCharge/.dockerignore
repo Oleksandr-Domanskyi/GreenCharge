@@ -1,0 +1,5 @@
+**/bin/
+**/obj/
+GreenCharge.Tests/
+.vs/
+.vscode/
