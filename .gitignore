@@ -1,28 +1,28 @@
-# Build results
+# Backend (.NET)
 bin/
 obj/
-
-# User-specific files
-*.suo
 *.user
-*.userosscache
-*.sln.docstates
-
-# Visual Studio cache/options
-.vs/
-
-# Visual Studio Code
-.vscode/
-
-# Rider
-.idea/
-
-# NuGet Packages
+*.suo
 *.nupkg
 *.snupkg
 packages/
 
-# Others
+# Frontend (Node, Vite)
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Secrets (see .env.example)
+.env
+
+# Logs and temporary files
 *.log
 *.tmp
 *.temp
+
+# Editors and OS
+.vs/
+.vscode/
+.idea/
+.DS_Store
