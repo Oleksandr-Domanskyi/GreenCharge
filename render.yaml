@@ -1,0 +1,26 @@
+# Render Blueprint: the API and the website. The database is hosted on Neon.
+services:
+  - type: web
+    name: greencharge-api
+    runtime: docker
+    rootDir: Backend/GreenCharge
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: ohio # next to the Neon database (us-east-2)
+    envVars:
+      - key: ConnectionStrings__DefaultConnection
+        sync: false # entered once in the Render Dashboard, never stored in the repo
+      - key: Cors__AllowedOrigins__0
+        value: https://greencharge-web.onrender.com
+
+  - type: web
+    name: greencharge-web
+    runtime: static
+    rootDir: Frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://greencharge-api.onrender.com
+      - key: NODE_VERSION
+        value: "24"

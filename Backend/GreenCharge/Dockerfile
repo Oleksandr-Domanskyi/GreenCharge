@@ -16,6 +16,6 @@ WORKDIR /app
 COPY --from=build /app .
 
 # The connection string comes from the environment: ConnectionStrings__DefaultConnection.
-ENV ASPNETCORE_URLS=http://+:8080
+# Hosting platforms pass the port in PORT; without it the API listens on 8080.
 EXPOSE 8080
-ENTRYPOINT ["dotnet", "GreenCharge.API.dll"]
+ENTRYPOINT ["sh", "-c", "ASPNETCORE_URLS=http://+:${PORT:-8080} exec dotnet GreenCharge.API.dll"]
